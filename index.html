@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@TransferênciaDeMarchas • Vitrine Oficial</title>
+  <meta name="description" content="Vitrine oficial de recomendações do canal @TransferênciaDeMarchas: miniaturas de corrida, estética automotiva e acessorios tech e utilidades no Mercado Livre." />
+
+  <!-- Google Fonts: Barlow Condensed (títulos/telemetria) e Inter (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            asphalt: '#0D0E11',
+            carbon: '#161920',
+            steel: '#262A34',
+            racing: {
+              DEFAULT: '#FF5E00',
+              hover: '#FF7A00',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fundo com grade sutil inspirada em telemetria automotiva */
+    body {
+      background-color: #0D0E11;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 94, 0, 0.12) 0%, rgba(13, 14, 17, 0) 48%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      color: #F3F4F6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Oculta barra de rolagem horizontal nos filtros mantendo o scroll suave no mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animação suave de entrada dos cards */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-animate {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col items-center px-4 py-6 sm:py-8">
+
+  <!-- Container Principal Mobile-First (até 520px) -->
+  <div class="w-full max-w-[520px] flex flex-col gap-6">
+
+    <!-- Barra Superior Discreta: Status Telemetria + Copiar Link -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 text-xs font-medium text-gray-400">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-racing opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-racing"></span>
+        </span>
+        <span class="font-display tracking-wider uppercase text-gray-400">Seleção Verificada</span>
+      </div>
+
+      <button
+        id="copyLinkBtn"
+        type="button"
+        onclick="copiarLinkVitrine()"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-carbon border border-steel text-xs font-medium text-gray-300 hover:text-white hover:border-racing/60 active:scale-95 transition-all duration-150"
+        title="Copiar link desta vitrine"
+      >
+        <svg class="w-3.5 h-3.5 text-racing" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>Copiar link da vitrine</span>
+      </button>
+    </div>
+
+    <!-- Cabeçalho do Canal -->
+    <header class="flex flex-col items-center text-center">
+      <!-- Emblema SVG Minimalista de Padrão de Câmbio -->
+      <div class="relative mb-3.5">
+        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-racing/40 via-racing/10 to-transparent blur-md"></div>
+        <div class="relative w-20 h-20 rounded-2xl bg-carbon border border-steel flex items-center justify-center shadow-lg">
+          <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Padrão de Câmbio">
+            <!-- Aro externo estilizado -->
+            <circle cx="32" cy="32" r="26" stroke="#262A34" stroke-width="2" />
+            <!-- Hastes do padrão H de 5 marchas + Ré -->
+            <path d="M18 18V46" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M32 18V46" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M46 18V32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M46 32V46" stroke="#FF5E00" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M18 32H46" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Pontos de engate -->
+            <circle cx="18" cy="18" r="2.8" fill="#FFFFFF" />
+            <circle cx="18" cy="46" r="2.8" fill="#FFFFFF" />
+            <circle cx="32" cy="18" r="2.8" fill="#FFFFFF" />
+            <circle cx="32" cy="46" r="2.8" fill="#FFFFFF" />
+            <circle cx="46" cy="18" r="2.8" fill="#FFFFFF" />
+            <!-- Ponto laranja na posição de destaque (engate esportivo) -->
+            <circle cx="46" cy="46" r="3.4" fill="#FF5E00" />
+            <circle cx="32" cy="32" r="4" fill="#0D0E11" stroke="#FF5E00" stroke-width="2.5" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-wide text-white leading-tight">
+        @TransferênciaDeMarchas
+      </h1>
+      <p class="mt-1 text-sm text-gray-400 font-medium">
+        Vitrine Oficial <span class="text-racing mx-1">•</span> Recomendações do Canal
+      </p>
+
+      <!-- Atalhos Sociais (YouTube e TikTok) -->
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <!-- Substitua os href abaixo pelos links reais do seu canal -->
+        <a
+          href="https://www.youtube.com/@TransferenciaDeMarchas"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-carbon border border-steel text-xs font-semibold text-gray-200 hover:border-racing hover:text-white hover:-translate-y-0.5 transition-all duration-150"
+        >
+          <svg class="w-4 h-4 text-[#FF0000]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          <span>YouTube</span>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@bruno.gutierrez71"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-carbon border border-steel text-xs font-semibold text-gray-200 hover:border-racing hover:text-white hover:-translate-y-0.5 transition-all duration-150"
+        >
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+          </svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Barra de Filtros por Categoria -->
+    <nav aria-label="Filtrar produtos por categoria" class="sticky top-2 z-20">
+      <div class="p-1.5 rounded-2xl bg-carbon/90 backdrop-blur-md border border-steel shadow-lg flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          data-filter="todos"
+          class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 bg-racing text-white shadow-sm"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          data-filter="miniaturas"
+          class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-gray-400 hover:text-white hover:bg-white/5"
+        >
+          Miniaturas
+        </button>
+        <button
+          type="button"
+          data-filter="limpeza"
+          class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-gray-400 hover:text-white hover:bg-white/5"
+        >
+          Estética
+        </button>
+        <button
+          type="button"
+          data-filter="acessorios"
+          class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-gray-400 hover:text-white hover:bg-white/5"
+        >
+          Acessórios
+        </button>
+      </div>
+    </nav>
+
+    <!-- Lista de Produtos (Renderizada via JavaScript) -->
+    <main id="produtosContainer" class="flex flex-col gap-6" aria-live="polite">
+      <!-- Os blocos de categoria e cards serão inseridos aqui -->
+    </main>
+
+    <!-- Rodapé com Aviso Transparente de Afiliado -->
+    <footer class="mt-4 pt-6 border-t border-steel/80 text-center flex flex-col gap-2">
+      <p class="text-xs leading-relaxed text-gray-400">
+        Como afiliado do Mercado Livre, o canal pode receber uma comissão por compras qualificadas — sem nenhum custo extra para você.
+      </p>
+      <p class="text-[11px] font-display tracking-wider uppercase text-gray-500">
+        © <span id="anoAtual"></span> @TransferênciaDeMarchas • Automobilismo &amp; Análise Técnica
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast de Confirmação (substitui qualquer alert) -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 px-4 py-2.5 rounded-xl bg-carbon border border-racing/60 text-white text-xs font-semibold shadow-2xl flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-racing" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Link copiado para a área de transferência!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CATÁLOGO DE PRODUTOS — EDITE AQUI OS SEUS LINKS DO MERCADO LIVRE
+     * =========================================================================
+     * Dicas importantes para Afiliados do Mercado Livre:
+     * 1. Cole em `linkAfiliado` a URL EXATA gerada no painel de Afiliados
+     *    (nunca use encurtadores externos como bit.ly).
+     * 2. Em `imagem`, você pode colar a URL de uma foto real do produto.
+     *    Se deixar vazio (""), o card exibe automaticamente uma ilustração SVG
+     *    estilizada combinando com a categoria.
+     * 3. Categorias aceitas: "miniaturas", "limpeza" ou "acessorios".
+     */
+    const PRODUTOS = [
+      // --- MINIATURAS DE CARROS DE CORRIDA ---
+      {
+        id: 'min-01',
+        categoria: 'miniaturas',
+        titulo: 'F1 2025 Mercedes-amg Petronas W16 1/43 Sem Piloto Bburago 12 Kimi Antonelli',
+        descricao: 'Mercedes-AMG Petronas W16, recriação em escala 1:43 do carro de Fórmula 1.',
+        tag: 'Escala 1:43',
+        preco: 'R$ 140 – R$ 150',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_907113-MLA110859910442_052026-F.webp', // Cole aqui a URL da foto do produto, se desejar
+        linkAfiliado: 'https://meli.la/32T3hBw', // Cole aqui seu link exato de afiliado
+      },
+      {
+        id: 'min-02',
+        categoria: 'miniaturas',
+        titulo: 'F1 2025 Ferrari Formula Racing Sf-25 1/43 Sem Piloto Bburago 44 Lewis Hamilton',
+        descricao: 'Ferrari Formula Racing SF-25, recriação em escala 1:43 do carro que simboliza a inovação, a velocidade e a performance da Fórmula 1.',
+        tag: 'Escala 1:43',
+        preco: 'R$ 140 – R$ 150',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_869870-MLA110164929668_042026-F.webp', // Cole aqui a URL da foto do produto, se desejar
+        linkAfiliado: 'https://meli.la/1xmxVmy', // Cole aqui seu link exato de afiliado
+      },
+      // --- ESTÉTICA AUTOMOTIVA ---
+      {
+        id: 'limpeza-01',
+        categoria: 'limpeza',
+        titulo: 'Sintra Pro Limpeza Interna De Veiculos Vonixx 1,5 L',
+        descricao: 'SINTRA PRO – LIMPEZA INTERNA é um multilimpador flotador bactericida de pH balanceado e ultra concentrado, indicado para limpeza de painéis, laterais e cantos de portas, bancadas de couro, carpetes e estofados.',
+        tag: 'Limpeza Interna',
+        preco: 'R$ 35 – R$ 45',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_624029-MLB48088668558_112021-F-sintra-pro-limpeza-interna-de-veiculos-vonixx-15l.webp',
+        linkAfiliado: 'https://meli.la/1qthwUT',
+      },
+      {
+        id: 'limpeza-02',
+        categoria: 'limpeza',
+        titulo: 'Kit Lavagem Automotiva Cera Carnauba Shampoo Apc Pretinho',
+        descricao: 'Kit Lavagem Automotiva – Cera Carnaúba, Pneu Pretinho, Shampoo, APC Limpador Multiuso, Revitalizador de Plásticos e Borrachas Interno e Extern',
+        tag: 'Limpeza Externa',
+        preco: 'R$ 75 – R$ 85',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_759348-MLB120707725838_112026-F-kit-lavagem-automotiva-cera-carnauba-shampoo-apc-pretinho.webp',
+        linkAfiliado: 'https://meli.la/1dLkjFW',
+      },
+
+
+      // --- ACESSÓRIOS TECH E UTILIDADES  ---
+      {
+        id: 'acessorios-01',
+        categoria: 'acessorios',
+        titulo: 'Compressor De Ar Portátil Auxiliar Partida Digital 4 Em 1',
+        descricao: 'Compressor de ar digital portátil 4 em 1 com função de partida de emergência, ideal para uso diário e emergências.',
+        tag: 'Compressor de Ar',
+        preco: 'R$ 260 – R$ 280',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_983870-MLB115020123038_082026-F-compressor-de-ar-portatil-auxiliar-partida-digital-4-em-1.webp',
+        linkAfiliado: 'https://meli.la/1N9eQXq',
+      },
+    ];
+
+    // Metadados das categorias para títulos de seção
+    const CATEGORIAS_META = {
+      miniaturas: {
+        titulo: 'Miniaturas de Carros de Corrida',
+        subtitulo: 'Colecionáveis para estante e setup',
+      },
+      limpeza: {
+        titulo: 'Estética automotiva',
+        subtitulo: 'Produtos para limpeza',
+      },
+      acessorios: {
+        titulo: 'Acessórios Tech e Utilidades',
+        subtitulo: 'Facilidades para o dia-a-dia',
+      },
+    };
+
+    // Ilustrações SVG estilizadas de fallback caso o produto ainda não tenha URL de foto
+    function obterIlustracaoFallback(categoria) {
+      if (categoria === 'miniaturas') {
+        return `
+          <svg class="w-16 h-16 text-racing/90" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 39H56L52 31L40 29L33 23H22L16 29L10 32L8 39Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,94,0,0.1)"/>
+            <path d="M51 31L55 24H58" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="40" r="5.5" fill="#0D0E11" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="19" cy="40" r="1.8" fill="#FF5E00"/>
+            <circle cx="45" cy="40" r="5.5" fill="#0D0E11" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="45" cy="40" r="1.8" fill="#FF5E00"/>
+            <path d="M6 48H58" stroke="#262A34" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+          </svg>
+        `;
+      }
+
+      if (categoria === 'limpeza') {
+        return `
+          <svg class="w-16 h-16 text-racing/90" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="18" width="24" height="34" rx="4" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(255,94,0,0.08)"/>
+            <path d="M24 18V12H34V18" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M42 24H47C48.6569 24 50 25.3431 50 27V37C50 38.6569 48.6569 40 47 40H42" stroke="#FFFFFF" stroke-width="2.2"/>
+            <path d="M30 27C30 27 24 34 24 38C24 41.3137 26.6863 44 30 44C33.3137 44 36 41.3137 36 38C36 34 30 27 30 27Z" fill="rgba(255,94,0,0.22)" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        `;
+      }
+
+      // Fallback para acessorios tech e utilidades
+      return `
+        <svg class="w-16 h-16 text-racing/90" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="16" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(255,94,0,0.08)"/>
+          <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M32 10V16M32 48V54M10 32H16M48 32H54M16.5 16.5L20.7 20.7M43.3 43.3L47.5 47.5M47.5 16.5L43.3 20.7M20.7 43.3L16.5 47.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Cria o HTML de um card de produto
+    function criarCardHTML(produto) {
+      const temImagem = Boolean(produto.imagem && produto.imagem.trim() !== '');
+      const fallbackSVG = obterIlustracaoFallback(produto.categoria);
+
+	const areaImagem = temImagem
+        ? `
+          <img
+            src="${produto.imagem}"
+            alt="${produto.titulo}"
+            loading="lazy"
+            class="w-full h-full object-contain bg-white p-1"
+            onerror="imagemFalhou(this, '${produto.categoria}')"
+          />`
+        : fallbackSVG;
+        return `
+        <article class="card-animate group rounded-2xl bg-carbon border border-steel hover:border-racing/60 transition-all duration-200 overflow-hidden shadow-md hover:shadow-[0_8px_24px_rgba(255,94,0,0.08)]">
+          <div class="p-3.5 sm:p-4 flex gap-3.5 sm:gap-4 items-stretch">
+            <!-- Área de Imagem / Fallback SVG -->
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl bg-asphalt border border-steel/80 flex items-center justify-center overflow-hidden">
+              ${areaImagem}
+            </div>
+
+            <!-- Conteúdo Técnico do Produto -->
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-racing/15 border border-racing/30 font-display text-[11px] font-bold tracking-wider uppercase text-racing-hover">
+                    ${produto.tag}
+                  </span>
+                </div>
+
+                <h3 class="text-sm sm:text-[15px] font-bold text-white leading-snug group-hover:text-racing-hover transition-colors">
+                  ${produto.titulo}
+                </h3>
+
+                <p class="mt-1 text-xs text-gray-400 leading-relaxed line-clamp-2">
+                  ${produto.descricao}
+                </p>
+              </div>
+
+              <!-- Preço Ilustrativo -->
+              <div class="mt-2.5 flex items-baseline justify-between gap-2">
+                <span class="text-[11px] text-gray-500 uppercase tracking-wide font-medium">Faixa média</span>
+                <span class="font-display text-base font-bold text-gray-100 tracking-wide">${produto.preco}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão de Ação (CTA) -->
+          <div class="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
+            <a
+              href="${produto.linkAfiliado}"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-racing to-racing-hover hover:brightness-110 active:scale-[0.98] text-white text-xs sm:text-sm font-bold tracking-wide shadow-sm transition-all duration-150"
+            >
+              <span>Ver no Mercado Livre</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+    
+   // Falha na imagem
+   function imagemFalhou(img, categoria) {
+  	img.parentElement.innerHTML = `<span style="font-size:12px;color:#888;">Sem foto</span>`;
+   }
+
+    // Renderiza os produtos agrupados por categoria conforme o filtro ativo
+    function renderizarProdutos(filtro = 'todos') {
+      const container = document.getElementById('produtosContainer');
+      const categoriasParaExibir = filtro === 'todos' ? ['miniaturas', 'limpeza', 'acessorios'] : [filtro];
+
+      let htmlFinal = '';
+
+      categoriasParaExibir.forEach((catKey) => {
+        const itens = PRODUTOS.filter((p) => p.categoria === catKey);
+        if (itens.length === 0) return;
+
+        const meta = CATEGORIAS_META[catKey];
+        htmlFinal += `
+          <section class="flex flex-col gap-3">
+            <div class="flex items-end justify-between border-l-2 border-racing pl-3">
+              <div>
+                <h2 class="font-display text-xl font-bold uppercase tracking-wide text-white leading-none">
+                  ${meta.titulo}
+                </h2>
+                <p class="text-xs text-gray-400 mt-1">${meta.subtitulo}</p>
+              </div>
+              <span class="font-display text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                ${itens.length} ${itens.length === 1 ? 'item' : 'itens'}
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              ${itens.map(criarCardHTML).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = htmlFinal;
+    }
+
+    // Controle dos botões de filtro
+    function configurarFiltros() {
+      const botoes = document.querySelectorAll('.filter-btn');
+
+      botoes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filtroSelecionado = btn.getAttribute('data-filter');
+
+          botoes.forEach((b) => {
+            b.classList.remove('bg-racing', 'text-white', 'shadow-sm');
+            b.classList.add('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
+          });
+
+          btn.classList.add('bg-racing', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
+
+          renderizarProdutos(filtroSelecionado);
+        });
+      });
+    }
+
+    // Exibe toast temporário
+    let toastTimer;
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = mensagem;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    // Copia a URL atual da vitrine com fallback seguro para iframes
+    function copiarLinkVitrine() {
+      const urlAtual = window.location.href;
+      const inputTemp = document.createElement('input');
+      inputTemp.value = urlAtual;
+      document.body.appendChild(inputTemp);
+      inputTemp.select();
+      inputTemp.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        mostrarToast('Link da vitrine copiado!');
+      } catch (err) {
+        mostrarToast('Não foi possível copiar automaticamente.');
+      } finally {
+        document.body.removeChild(inputTemp);
+      }
+    }
+
+    // Inicialização ao carregar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('anoAtual').textContent = new Date().getFullYear();
+      configurarFiltros();
+      renderizarProdutos('todos');
+    });
+  </script>
+</body>
+</html>
