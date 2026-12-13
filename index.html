@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>@TransferênciaDeMarchas • Vitrine Oficial</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5E00'/%3E%3Cpath d='M15 18h6l4 20h21l4-14H23' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='46' r='3.5' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='46' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <meta name="description" content="Vitrine oficial de recomendações do canal @TransferênciaDeMarchas: miniaturas de corrida, estética automotiva e acessorios tech e utilidades no Mercado Livre." />
+  <meta name="description" content="Vitrine oficial de recomendações do canal @TransferênciaDeMarchas: miniaturas de corrida, estética automotiva, acessórios tech, utilidades e camisetas no Mercado Livre." />
 
   <!-- Google Fonts: Barlow Condensed (títulos/telemetria) e Inter (leitura limpa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -170,7 +170,7 @@
 
     <!-- Barra de Filtros por Categoria -->
     <nav aria-label="Filtrar produtos por categoria" class="sticky top-2 z-20">
-      <div class="p-1.5 rounded-2xl bg-carbon/90 backdrop-blur-md border border-steel shadow-lg flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div class="p-1.5 rounded-2xl bg-carbon/90 backdrop-blur-md border border-steel shadow-lg flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           data-filter="todos"
@@ -198,6 +198,13 @@
           class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-gray-400 hover:text-white hover:bg-white/5"
         >
           Acessórios
+        </button>
+        <button
+          type="button"
+          data-filter="camisetas"
+          class="filter-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-gray-400 hover:text-white hover:bg-white/5"
+        >
+          Camisetas
         </button>
       </div>
     </nav>
@@ -280,11 +287,21 @@
         id: 'limpeza-02',
         categoria: 'limpeza',
         titulo: 'Kit Lavagem Automotiva Cera Carnauba Shampoo Apc Pretinho',
-        descricao: 'Kit Lavagem Automotiva – Cera Carnaúba, Pneu Pretinho, Shampoo, APC Limpador Multiuso, Revitalizador de Plásticos e Borrachas Interno e Extern',
+        descricao: 'Kit Lavagem Automotiva – Cera Carnaúba, Pneu Pretinho, Shampoo, APC Limpador Multiuso, Revitalizador de Plásticos e Borrachas Interno e Externo',
         tag: 'Limpeza Externa',
         preco: 'R$ 75 – R$ 85',
         imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_759348-MLB120707725838_112026-F-kit-lavagem-automotiva-cera-carnauba-shampoo-apc-pretinho.webp',
         linkAfiliado: 'https://meli.la/1dLkjFW',
+      },
+      {
+        id: 'limpeza-03',
+        categoria: 'limpeza',
+        titulo: 'Perfume Aromatizante Cheiro Areon Carro Fragrância Kit 3 Unidades',
+        descricao: 'Produto de alta qualidade que proporciona um aroma agradável e duradouro. ',
+        tag: 'Aromatizantes',
+        preco: 'R$ 55 – R$ 65',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_610991-MLB111046479691_042026-F-perfume-aromatizante-cheiro-areon-carro-fragrancia-kit-3.webp',
+        linkAfiliado: 'https://meli.la/2FiuSnV',
       },
 
 
@@ -298,6 +315,37 @@
         preco: 'R$ 260 – R$ 280',
         imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_983870-MLB115020123038_082026-F-compressor-de-ar-portatil-auxiliar-partida-digital-4-em-1.webp',
         linkAfiliado: 'https://meli.la/1N9eQXq',
+      },
+      {
+        id: 'acessorios-02',
+        categoria: 'acessorios',
+        titulo: 'Câmera Veicular DVR HD 1080p De Gravação ',
+        descricao: 'Equipada com câmeras frontal, interna e traseira, permite gravar simultaneamente diferentes ângulos do veículo, proporcionando um monitoramento mais completo durante seus trajetos.',
+        tag: 'Câmera Veicular',
+        preco: 'R$ 85 – R$ 95',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_929115-MLA119202170438_112026-F.webp',
+        linkAfiliado: 'https://meli.la/1QnzLuY',
+      },
+            // --- CAMISETAS  ---
+      {
+        id: 'camisetas-01',
+        categoria: 'camisetas',
+        titulo: 'Camiseta Formula 1 Max Verstappen Rb20 100% Algodão',
+        descricao: 'Camiseta 100% em algodão penteado fio 30.1. Costura em overlock reforçada, acabamento ombro a ombro e costura dupla.',
+        tag: '100% Algodão',
+        preco: 'R$ 75 – R$ 80',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_749823-MLB82747454062_032025-F-camiseta-formula-1-max-verstappen-rb20-100-algodo-viral.webp',
+        linkAfiliado: 'https://meli.la/1mxgopZ',
+      },
+      {
+        id: 'camisetas-02',
+        categoria: 'camisetas',
+        titulo: 'Camiseta Ayrton Senna 1988 Mp4 4 Formula 1 Algodão 30.1',
+        descricao: 'Camiseta 100% em algodão, fio 30.1, modelagem reta tradicional e gola redonda.',
+        tag: '100% Algodão',
+        preco: 'R$ 65 – R$ 75',
+        imagem: 'https://http2.mlstatic.com/D_NQ_NP_2X_701266-MLB110466839981_042026-F-camiseta-ayrton-senna-1988-mp4-4-formula-1-algodo-301-top.webp',
+        linkAfiliado: 'https://meli.la/1GHx8Le',
       },
     ];
 
@@ -313,7 +361,11 @@
       },
       acessorios: {
         titulo: 'Acessórios Tech e Utilidades',
-        subtitulo: 'Facilidades para o dia-a-dia',
+        subtitulo: 'Facilidades para o dia a dia',
+      },
+      camisetas: {
+        titulo: 'Camisetas com temas de corrida',
+        subtitulo: 'Camisetas temáticas dry-fit e em algodão',
       },
     };
 
@@ -429,7 +481,7 @@
     // Renderiza os produtos agrupados por categoria conforme o filtro ativo
     function renderizarProdutos(filtro = 'todos') {
       const container = document.getElementById('produtosContainer');
-      const categoriasParaExibir = filtro === 'todos' ? ['miniaturas', 'limpeza', 'acessorios'] : [filtro];
+      const categoriasParaExibir = filtro === 'todos' ? ['miniaturas', 'limpeza', 'acessorios', 'camisetas'] : [filtro];
 
       let htmlFinal = '';
 
